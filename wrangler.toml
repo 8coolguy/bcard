@@ -1,0 +1,7 @@
+name = "bcard"
+compatibility_date = "2025-08-11"
+pages_build_output_dir = "dist"
+
+[[kv_namespaces]]
+binding = "BCARD_KV"
+id = "35ad6472a0d1426bba8b68b1316459db"
