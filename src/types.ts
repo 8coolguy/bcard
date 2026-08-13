@@ -59,5 +59,6 @@ export interface CardData {
   discord: DiscordPresence | null
   spotify: SpotifyNowPlaying | null
   strava: StravaActivity | null
+  latestActivity: StravaActivity | null
   fetchedAt: number
 }

@@ -25,6 +25,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ env }) => {
     discord: lanyard ? mapDiscord(lanyard) : null,
     spotify: lanyard ? mapSpotify(lanyard) : null,
     strava,
+    latestActivity: config.latestActivity ?? null,
     fetchedAt: Date.now(),
   }
 

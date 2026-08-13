@@ -1,5 +1,5 @@
 import type { StravaActivity } from '../types'
-import { Icon, STRAVA_PATH } from './Icons'
+import { Icon, STRAVA_PATH, ACTIVITY_PATH } from './Icons'
 import { Row } from './DiscordStatus'
 
 const SPORT_LABELS: Record<string, string> = {
@@ -53,7 +53,7 @@ export function StravaActivityRow({ activity }: { activity: StravaActivity | nul
         icon={<Icon path={STRAVA_PATH} className="h-5 w-5 text-strava" />}
         label="Strava"
       >
-        <span className="text-white/40">No recent activity</span>
+        <span className="text-ink-faint">No recent activity</span>
       </Row>
     )
   }
@@ -76,20 +76,67 @@ export function StravaActivityRow({ activity }: { activity: StravaActivity | nul
         href={activity.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="block truncate text-white/90 transition hover:text-white"
+        className="block truncate text-ink transition hover:text-ink"
       >
         {activity.name}
       </a>
-      <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-white/50">
+      <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-ink-soft">
         {stats.map((s, i) => (
           <span key={s} className="flex items-center gap-x-1.5">
-            {i > 0 && <span className="text-white/20">·</span>}
+            {i > 0 && <span className="text-ink-faint">·</span>}
             <span>{s}</span>
           </span>
         ))}
-        <span className="text-white/20">·</span>
+        <span className="text-ink-faint">·</span>
         <span>{formatRelative(activity.startDateLocal)}</span>
       </div>
+    </Row>
+  )
+}
+
+export function LatestActivityRow({ activity }: { activity: StravaActivity }) {
+  const sport = SPORT_LABELS[activity.sportType] ?? activity.sportType
+  const stats: string[] = [sport]
+  const dist = formatDistance(activity.distanceMeters)
+  if (dist) stats.push(dist)
+  if (activity.movingTimeSeconds > 0) stats.push(formatDuration(activity.movingTimeSeconds))
+  if (activity.totalElevationGain > 0) {
+    stats.push(`${Math.round(activity.totalElevationGain)} m↑`)
+  }
+
+  return (
+    <Row
+      icon={<Icon path={ACTIVITY_PATH} className="h-5 w-5 text-ink-faint" />}
+      label="Latest activity"
+    >
+      {activity.url ? (
+        <a
+          href={activity.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block truncate text-ink transition hover:text-ink-soft"
+        >
+          {activity.name}
+        </a>
+      ) : (
+        <span className="block truncate">{activity.name}</span>
+      )}
+      {stats.length > 0 && (
+        <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-ink-soft">
+          {stats.map((s, i) => (
+            <span key={s} className="flex items-center gap-x-1.5">
+              {i > 0 && <span className="text-ink-faint">·</span>}
+              <span>{s}</span>
+            </span>
+          ))}
+          {activity.startDateLocal && (
+            <>
+              <span className="text-ink-faint">·</span>
+              <span>{formatRelative(activity.startDateLocal)}</span>
+            </>
+          )}
+        </div>
+      )}
     </Row>
   )
 }

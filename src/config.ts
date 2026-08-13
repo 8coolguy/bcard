@@ -1,3 +1,5 @@
+import type { StravaActivity } from './types'
+
 export type SocialType =
   | 'github'
   | 'linkedin'
@@ -29,15 +31,20 @@ export interface BcardConfig {
     enabled: boolean
     clientId: string
   }
+  latestActivity?: StravaActivity
+  hideWhenEmpty: {
+    spotify: boolean
+    activity: boolean
+  }
   theme: 'dark' | 'light'
 }
 
 export const config: BcardConfig = {
   name: 'Arnav Choudhury',
   username: '8coolguy',
-  email: 'you@example.com',
-  avatarUrl: '',
-  bio: 'Builder.',
+  email: 'arnavc02@gmail.com',
+  avatarUrl: 'https://x.com/eightcoolguy/photo',
+  bio: 'Plumber.',
   location: '',
   socials: [
     { type: 'github', url: 'https://github.com/8coolguy' },
@@ -48,6 +55,10 @@ export const config: BcardConfig = {
   strava: {
     enabled: true,
     clientId: '85519',
+  },
+  hideWhenEmpty: {
+    spotify: true,
+    activity: true,
   },
   theme: 'dark',
 }

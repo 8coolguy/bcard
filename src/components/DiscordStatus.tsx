@@ -32,15 +32,15 @@ export function DiscordStatus({ presence }: { presence: DiscordPresence | null }
   return (
     <Row icon={<StatusDot status={presence?.status ?? 'offline'} />} label="Discord">
       <div className="flex items-center gap-2">
-        <span className={isOffline ? 'text-white/40' : 'text-white/90'}>
+        <span className={isOffline ? 'text-ink-faint' : 'text-ink'}>
           {STATUS_LABEL[presence?.status ?? 'offline']}
         </span>
         {platforms.length > 0 && (
-          <span className="text-white/30">· {platforms.join(' · ')}</span>
+          <span className="text-ink-faint">· {platforms.join(' · ')}</span>
         )}
       </div>
       {activity && (
-        <div className="mt-0.5 truncate text-sm text-white/60">
+        <div className="mt-0.5 truncate text-sm text-ink-soft">
           {activity.type === 4
             ? activity.state ?? 'Custom status'
             : activity.details ?? activity.name}
@@ -74,12 +74,12 @@ export function Row({
 }) {
   return (
     <div className="flex items-start gap-3 py-2">
-      <div className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center text-white/50">
+      <div className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center text-ink-faint">
         {icon}
       </div>
       <div className="min-w-0 flex-1">
-        <div className="text-[11px] uppercase tracking-wider text-white/40">{label}</div>
-        <div className="text-sm">{children}</div>
+        <div className="text-[11px] uppercase tracking-wider text-ink-faint">{label}</div>
+        <div className="text-sm font-light text-ink">{children}</div>
       </div>
     </div>
   )

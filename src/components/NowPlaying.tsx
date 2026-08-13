@@ -10,7 +10,7 @@ export function NowPlaying({ spotify }: { spotify: SpotifyNowPlaying | null }) {
         icon={<Icon path={SPOTIFY_PATH} className="h-5 w-5 text-spotify" />}
         label="Spotify"
       >
-        <span className="text-white/40">Not listening right now</span>
+        <span className="text-ink-faint">Not listening right now</span>
       </Row>
     )
   }
@@ -28,9 +28,9 @@ export function NowPlaying({ spotify }: { spotify: SpotifyNowPlaying | null }) {
     >
       <div className="flex items-center gap-2">
         <Icon path={SPOTIFY_PATH} className="h-3.5 w-3.5 shrink-0 text-spotify" />
-        <span className="truncate text-white/90">{spotify.song}</span>
+        <span className="truncate text-ink">{spotify.song}</span>
       </div>
-      <div className="truncate text-white/50">{spotify.artist}</div>
+      <div className="truncate text-ink-soft">{spotify.artist}</div>
       <Progress startedAt={spotify.startedAt} endsAt={spotify.endsAt} />
     </Row>
   )
@@ -53,14 +53,14 @@ function Progress({ startedAt, endsAt }: { startedAt: number; endsAt: number }) 
   }
   return (
     <div className="mt-1.5 flex items-center gap-2">
-      <span className="font-mono text-[10px] text-white/40">{fmt(elapsed)}</span>
-      <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
+      <span className="font-mono text-[10px] text-ink-faint">{fmt(elapsed)}</span>
+      <div className="h-1 flex-1 overflow-hidden rounded-sm bg-stone-300">
         <div
-          className="h-full rounded-full bg-spotify"
+          className="h-full rounded-sm bg-spotify"
           style={{ width: `${percent}%` }}
         />
       </div>
-      <span className="font-mono text-[10px] text-white/40">{fmt(total)}</span>
+      <span className="font-mono text-[10px] text-ink-faint">{fmt(total)}</span>
     </div>
   )
 }

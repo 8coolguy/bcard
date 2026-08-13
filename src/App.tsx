@@ -11,6 +11,7 @@ export default function App() {
   const [strava, setStrava] = useState<StravaActivity | null>(null)
 
   useEffect(() => {
+    if (config.latestActivity) return
     const controller = new AbortController()
     const load = () => fetchStravaActivity(controller.signal).then(setStrava)
     load()
@@ -22,9 +23,8 @@ export default function App() {
   }, [])
 
   return (
-    <div className="relative min-h-dvh w-full overflow-hidden">
-      <div className="pointer-events-none fixed inset-0 bg-grid mask-radial opacity-70" />
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(88,101,242,0.18),transparent_70%)]" />
+    <div className="desk-surface relative min-h-dvh w-full overflow-hidden">
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(50%_40%_at_50%_30%,rgba(255,240,200,0.04),transparent_70%)]" />
       <main className="relative z-10 flex min-h-dvh items-center justify-center p-4">
         <Card
           discord={data ? mapDiscord(data) : null}

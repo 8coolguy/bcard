@@ -13,7 +13,7 @@ export function Socials({ socials }: { socials: SocialLink[] }) {
           rel="noopener noreferrer"
           aria-label={s.label ?? s.type}
           title={s.label ?? s.type}
-          className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-white/5 text-white/70 transition hover:scale-105 hover:border-white/20 hover:bg-white/10 hover:text-white"
+          className="grid h-10 w-10 place-items-center rounded-sm border border-stone-300 bg-stone-200/60 text-ink-soft transition hover:scale-105 hover:border-stone-400 hover:bg-stone-300/70 hover:text-ink"
         >
           <SocialIcon type={s.type} className="h-[18px] w-[18px]" />
         </a>
