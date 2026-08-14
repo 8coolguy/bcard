@@ -11,6 +11,7 @@ export type SocialType =
   | 'website'
   | 'email'
   | 'bluesky'
+  | 'strava'
 
 export interface SocialLink {
   type: SocialType
@@ -43,13 +44,15 @@ export const config: BcardConfig = {
   name: 'Arnav Choudhury',
   username: '8coolguy',
   email: 'arnavc02@gmail.com',
-  avatarUrl: 'https://x.com/eightcoolguy/photo',
+  avatarUrl: 'https://i.imgur.com/6w9NlmU.png',
   bio: 'Plumber.',
   location: '',
   socials: [
     { type: 'github', url: 'https://github.com/8coolguy' },
     { type: 'linkedin', url: 'https://www.linkedin.com/in/arnav-choudhury-scu/' },
     { type: 'instagram', url: 'https://www.instagram.com/notarnav123' },
+    { type: 'twitter', url: 'https://twitter.com/eightcoolguy' },
+    { type: 'strava', url: 'https://www.strava.com/athletes/33234384' },
   ],
   discordId: '458499764217184257',
   strava: {
