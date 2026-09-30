@@ -15,8 +15,7 @@ export function Card({
   spotify: SpotifyNowPlaying | null
   strava: StravaActivity | null
 }) {
-  const { tilt, source, onMouseMove, onMouseLeave, deviceSupported, requestDeviceOrientation } =
-    useTilt()
+  const { tilt, onMouseMove, onMouseLeave } = useTilt()
   const initial = config.name.charAt(0).toUpperCase()
   const showSpotify = !config.hideWhenEmpty.spotify || !!spotify
   const showActivity = !config.hideWhenEmpty.activity || !!config.latestActivity || !!strava
@@ -42,16 +41,6 @@ export function Card({
             transition: tilt.active ? 'none' : 'opacity 0.5s ease-out',
           }}
         />
-
-        {deviceSupported && source !== 'device' && (
-          <button
-            type="button"
-            onClick={requestDeviceOrientation}
-            className="absolute right-3 top-3 z-30 rounded-sm bg-stone-300/40 px-2 py-1 text-[10px] font-light text-ink-soft backdrop-blur-sm transition hover:bg-stone-300/70"
-          >
-            Tilt to activate
-          </button>
-        )}
 
         <div
           className="relative z-10 grid grid-cols-1 gap-x-8 gap-y-2 p-7 sm:grid-cols-[1.1fr_1fr] sm:p-8"
