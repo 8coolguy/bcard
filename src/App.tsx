@@ -1,26 +1,10 @@
-import { useEffect, useState } from 'react'
 import { config } from './config'
 import { useLanyard } from './hooks/useLanyard'
 import { mapDiscord, mapSpotify } from './lib/lanyard'
-import { fetchStravaActivity } from './lib/api'
-import type { StravaActivity } from './types'
 import { Card } from './components/Card'
 
 export default function App() {
   const { data } = useLanyard(config.discordId)
-  const [strava, setStrava] = useState<StravaActivity | null>(null)
-
-  useEffect(() => {
-    if (config.latestActivity) return
-    const controller = new AbortController()
-    const load = () => fetchStravaActivity(controller.signal).then(setStrava)
-    load()
-    const timer = setInterval(load, 5 * 60 * 1000)
-    return () => {
-      controller.abort()
-      clearInterval(timer)
-    }
-  }, [])
 
   return (
     <div className="desk-surface relative min-h-dvh w-full overflow-hidden">
@@ -29,7 +13,6 @@ export default function App() {
         <Card
           discord={data ? mapDiscord(data) : null}
           spotify={data ? mapSpotify(data) : null}
-          strava={strava}
         />
       </main>
     </div>

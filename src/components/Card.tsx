@@ -1,24 +1,20 @@
 import { config } from '../config'
 import { useTilt } from '../hooks/useTilt'
-import type { DiscordPresence, SpotifyNowPlaying, StravaActivity } from '../types'
+import type { DiscordPresence, SpotifyNowPlaying } from '../types'
 import { Socials } from './Socials'
 import { DiscordStatus } from './DiscordStatus'
 import { NowPlaying } from './NowPlaying'
-import { StravaActivityRow, LatestActivityRow } from './StravaActivity'
 
 export function Card({
   discord,
   spotify,
-  strava,
 }: {
   discord: DiscordPresence | null
   spotify: SpotifyNowPlaying | null
-  strava: StravaActivity | null
 }) {
   const { tilt, onMouseMove, onMouseLeave } = useTilt()
   const initial = config.name.charAt(0).toUpperCase()
   const showSpotify = !config.hideWhenEmpty.spotify || !!spotify
-  const showActivity = !config.hideWhenEmpty.activity || !!config.latestActivity || !!strava
 
   return (
     <div className="[perspective:1400px]">
@@ -96,12 +92,6 @@ export function Card({
             <div className="divide-y divide-stone-200/70">
               <DiscordStatus presence={discord} />
               {showSpotify && <NowPlaying spotify={spotify} />}
-              {showActivity &&
-                (config.latestActivity ? (
-                  <LatestActivityRow activity={config.latestActivity} />
-                ) : (
-                  <StravaActivityRow activity={strava} />
-                ))}
             </div>
 
             <div className="my-4 h-px bg-stone-300/60 sm:hidden" />

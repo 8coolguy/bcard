@@ -37,17 +37,6 @@ export interface SpotifyNowPlaying {
   endsAt: number
 }
 
-export interface StravaActivity {
-  id: number
-  name: string
-  sportType: string
-  distanceMeters: number
-  movingTimeSeconds: number
-  startDateLocal: string
-  totalElevationGain: number
-  url: string
-}
-
 export interface CardData {
   name: string
   username: string
@@ -58,7 +47,5 @@ export interface CardData {
   socials: SocialLink[]
   discord: DiscordPresence | null
   spotify: SpotifyNowPlaying | null
-  strava: StravaActivity | null
-  latestActivity: StravaActivity | null
   fetchedAt: number
 }
